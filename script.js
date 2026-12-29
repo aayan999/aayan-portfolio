@@ -1,0 +1,197 @@
+"use strict";
+
+/* Aayan Faras portfolio interactions.
+   Performance choices: no framework, transform/opacity/blur animation only,
+   passive scroll handling through requestAnimationFrame, and
+   IntersectionObserver instead of scroll-position polling for reveals. */
+
+const root = document.documentElement;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Motion toggle, respecting the visitor's system preference first. */
+const motionToggle = document.getElementById("motionToggle");
+function setMotion(on) {
+  root.dataset.motion = on ? "on" : "off";
+  motionToggle.setAttribute("aria-pressed", String(on));
+  motionToggle.innerHTML = '<span class="dot"></span> Motion ' + (on ? "on" : "off");
+  try { localStorage.setItem("portfolio-motion", on ? "on" : "off"); } catch (error) { /* private mode */ }
+}
+let savedMotion = null;
+try { savedMotion = localStorage.getItem("portfolio-motion"); } catch (error) { /* private mode */ }
+setMotion(savedMotion ? savedMotion === "on" : !prefersReducedMotion.matches);
+motionToggle.addEventListener("click", () => setMotion(root.dataset.motion !== "on"));
+
+/* Scroll progress and floating navigation. */
+const progressBar = document.getElementById("progressBar");
+const siteNav = document.getElementById("siteNav");
+let lastScrollY = window.scrollY;
+let scrollTicking = false;
+
+function onScrollFrame() {
+  const scrollY = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.transform = "scaleX(" + (maxScroll > 0 ? scrollY / maxScroll : 0) + ")";
+
+  const scrollingDown = scrollY > lastScrollY + 6;
+  const scrollingUp = scrollY < lastScrollY - 6;
+  if (scrollingDown && scrollY > 220) siteNav.classList.add("is-hidden");
+  if (scrollingUp || scrollY <= 220) siteNav.classList.remove("is-hidden");
+  if (Math.abs(scrollY - lastScrollY) > 6) lastScrollY = scrollY;
+  scrollTicking = false;
+}
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(onScrollFrame);
+  }
+}, { passive: true });
+onScrollFrame();
+
+/* Mobile menu. */
+const menuButton = document.getElementById("menuButton");
+const mobileMenu = document.getElementById("mobileMenu");
+function setMenu(open) {
+  mobileMenu.hidden = !open;
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
+  if (open) siteNav.classList.remove("is-hidden");
+}
+menuButton.addEventListener("click", () => setMenu(mobileMenu.hidden));
+mobileMenu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !mobileMenu.hidden) setMenu(false);
+});
+
+/* Reveal on scroll, once per element. */
+const revealObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-in");
+      revealObserver.unobserve(entry.target);
+    }
+  }
+}, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+/* Active navigation dot. */
+const navLinks = document.querySelectorAll("[data-nav]");
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === entry.target.id));
+  }
+}, { rootMargin: "-38% 0px -52% 0px" });
+["work", "experience", "journey"].forEach((id) => {
+  const section = document.getElementById(id);
+  if (section) sectionObserver.observe(section);
+});
+
+/* Discipline selector with crossfade. */
+const disciplines = {
+  backend: {
+    title: "Designed before it is coded.",
+    text: "APIs, databases and caching come first. I model the data, define the contract, then build the interface on top of a system that can explain itself.",
+    stack: "Node.js / TypeScript / Express / PostgreSQL / MongoDB / Redis"
+  },
+  ai: {
+    title: "AI features with guardrails.",
+    text: "Retrieval, structured output, rate limits and daily budgets. The model is one component in a system, never the whole system.",
+    stack: "RAG / pgvector / LLM APIs / Structured output / Evals"
+  },
+  core: {
+    title: "Fundamentals under the frameworks.",
+    text: "Data structures in C++, operating systems, computer networks, DBMS and SQL. Frameworks change. The mental models underneath do not.",
+    stack: "DSA in C++ / OS / Computer Networks / DBMS / SQL"
+  }
+};
+const disciplineCopy = document.getElementById("disciplineCopy");
+const disciplineTitle = document.getElementById("disciplineTitle");
+const disciplineText = document.getElementById("disciplineText");
+const disciplineStack = document.getElementById("disciplineStack");
+const selectorButtons = document.querySelectorAll("[data-discipline]");
+let disciplineTimer = null;
+
+selectorButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-selected") === "true") return;
+    selectorButtons.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
+    const next = disciplines[button.dataset.discipline];
+    const apply = () => {
+      disciplineTitle.textContent = next.title;
+      disciplineText.textContent = next.text;
+      disciplineStack.textContent = next.stack;
+      disciplineCopy.classList.remove("is-switching");
+    };
+    if (root.dataset.motion === "off") { apply(); return; }
+    disciplineCopy.classList.add("is-switching");
+    window.clearTimeout(disciplineTimer);
+    disciplineTimer = window.setTimeout(apply, 320);
+  });
+});
+
+/* Accordion: one panel open at a time, height animated in JS so it can
+   reverse smoothly, disabled instantly when motion is off. */
+document.querySelectorAll(".accordion-item").forEach((item) => {
+  const button = item.querySelector("button");
+  const panel = item.querySelector(".accordion-panel");
+  const icon = button.querySelector("span");
+
+  button.addEventListener("click", () => {
+    const willOpen = !item.classList.contains("is-open");
+
+    document.querySelectorAll(".accordion-item.is-open").forEach((openItem) => {
+      if (openItem === item) return;
+      const openButton = openItem.querySelector("button");
+      const openPanel = openItem.querySelector(".accordion-panel");
+      openItem.classList.remove("is-open");
+      openButton.setAttribute("aria-expanded", "false");
+      openButton.querySelector("span").textContent = "+";
+      closePanel(openPanel);
+    });
+
+    item.classList.toggle("is-open", willOpen);
+    button.setAttribute("aria-expanded", String(willOpen));
+    icon.textContent = willOpen ? "-" : "+";
+    if (willOpen) openPanel(panel); else closePanel(panel);
+  });
+});
+
+function openPanel(panel) {
+  panel.hidden = false;
+  if (root.dataset.motion === "off") return;
+  const targetHeight = panel.scrollHeight;
+  panel.animate(
+    [{ height: "0px", opacity: 0 }, { height: targetHeight + "px", opacity: 1 }],
+    { duration: 520, easing: "cubic-bezier(.22, 1, .36, 1)" }
+  );
+}
+function closePanel(panel) {
+  if (root.dataset.motion === "off") { panel.hidden = true; return; }
+  const startHeight = panel.scrollHeight;
+  const animation = panel.animate(
+    [{ height: startHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }],
+    { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" }
+  );
+  animation.onfinish = () => { panel.hidden = true; };
+}
+
+/* Subtle hero emblem parallax. Transform only, pointer devices only. */
+const emblem = document.getElementById("emblem");
+const finePointer = window.matchMedia("(pointer: fine)");
+if (emblem && finePointer.matches) {
+  let parallaxTicking = false;
+  window.addEventListener("pointermove", (event) => {
+    if (root.dataset.motion === "off" || parallaxTicking || window.scrollY > window.innerHeight) return;
+    parallaxTicking = true;
+    requestAnimationFrame(() => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 18;
+      const y = (event.clientY / window.innerHeight - 0.5) * 14;
+      emblem.style.translate = x + "px " + y + "px";
+      parallaxTicking = false;
+    });
+  }, { passive: true });
+}
+
+document.getElementById("year").textContent = String(new Date().getFullYear());
