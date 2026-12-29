@@ -576,3 +576,16 @@ html[data-motion="off"] .emblem { animation: none; }
 }
 .hover-badge { bottom: 72px; }
 .footer .back-to-top:hover { color: var(--bg); }
+
+/* Interactive hero: cursor glow, layered parallax and magnetic buttons. */
+.hero-glow {
+  position: absolute; z-index: -1; width: 560px; height: 560px; border-radius: 50%;
+  left: 0; top: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(221,116,61,.20) 0%, rgba(242,234,217,.08) 34%, transparent 68%);
+  filter: blur(10px); transform: translate(-50%, -50%);
+  transition: opacity .45s ease;
+}
+.hero.is-interactive .hero-glow { opacity: 1; }
+.hero-content { will-change: transform; }
+.button, .nav-contact, .menu-button { will-change: transform; }
+html[data-motion="off"] .hero-glow { display: none; }
