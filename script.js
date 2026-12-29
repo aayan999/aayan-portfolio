@@ -83,7 +83,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
     navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === entry.target.id));
   }
 }, { rootMargin: "-38% 0px -52% 0px" });
-["work", "experience"].forEach((id) => {
+["person", "work", "experience"].forEach((id) => {
   const section = document.getElementById(id);
   if (section) sectionObserver.observe(section);
 });
