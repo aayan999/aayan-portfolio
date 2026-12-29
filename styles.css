@@ -620,3 +620,28 @@ html[data-motion="off"] .emblem { animation: none; opacity: .96; }
 @keyframes emblemRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .hero:not(.is-visible) .emblem-rotor { animation-play-state: paused; }
 html[data-motion="off"] .emblem-rotor { animation: none; }
+
+/* Zen and Firefox performance pass: keep the look, remove expensive repaint work. */
+.reveal { filter: blur(3px); transition-duration: .65s, .65s, .65s; }
+.emblem {
+  left: calc(50% - min(54vmin, 520px));
+  top: calc(48% - min(54vmin, 520px));
+  transform: none;
+  transform-origin: center;
+  will-change: transform;
+  animation: emblemRotate 34s linear infinite;
+}
+.emblem-rotor { animation: none; }
+.hero:not(.is-visible) .emblem { animation-play-state: paused; }
+html[data-motion="off"] .emblem { animation: none; }
+@-moz-document url-prefix() {
+  :root { --glass-blur: blur(7px); }
+  .nav, .mobile-menu, .motion-toggle, .back-to-top, .button, .nav-contact, .menu-button, .project-badge, .file-chip {
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+  }
+  .reveal { filter: none; transition: opacity .55s var(--ease), transform .55s var(--ease); }
+  .discipline-copy.is-switching { filter: none; }
+  .hero-grid { opacity: .34; }
+  .emblem { opacity: .92; }
+}
