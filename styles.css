@@ -574,3 +574,5 @@ html[data-motion="off"] .emblem { animation: none; }
   .selector { gap: 4px; }
   .selector button { border-bottom: 1px solid rgba(243,234,217,.18); }
 }
+.hover-badge { bottom: 72px; }
+.footer .back-to-top:hover { color: var(--bg); }
