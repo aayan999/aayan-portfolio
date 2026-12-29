@@ -72,7 +72,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   }
-}, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+}, { threshold: 0.06, rootMargin: "0px 0px 8% 0px" });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
 /* Active navigation dot. */
@@ -83,7 +83,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
     navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === entry.target.id));
   }
 }, { rootMargin: "-38% 0px -52% 0px" });
-["work", "experience", "journey"].forEach((id) => {
+["work", "experience"].forEach((id) => {
   const section = document.getElementById(id);
   if (section) sectionObserver.observe(section);
 });
@@ -93,17 +93,20 @@ const disciplines = {
   backend: {
     title: "Designed before it is coded.",
     text: "APIs, databases and caching come first. I model the data, define the contract, then build the interface on top of a system that can explain itself.",
-    stack: "Node.js / TypeScript / Express / PostgreSQL / MongoDB / Redis"
+    stack: "Node.js / TypeScript / Express / PostgreSQL / MongoDB / Redis",
+    counter: "01 / 03", caption: "Backend systems map"
   },
   ai: {
     title: "AI features with guardrails.",
     text: "Retrieval, structured output, rate limits and daily budgets. The model is one component in a system, never the whole system.",
-    stack: "RAG / pgvector / LLM APIs / Structured output / Evals"
+    stack: "RAG / pgvector / LLM APIs / Structured output / Evals",
+    counter: "02 / 03", caption: "Retrieval and guardrails"
   },
   core: {
     title: "Fundamentals under the frameworks.",
     text: "Data structures in C++, operating systems, computer networks, DBMS and SQL. Frameworks change. The mental models underneath do not.",
-    stack: "DSA in C++ / OS / Computer Networks / DBMS / SQL"
+    stack: "DSA in C++ / OS / Computer Networks / DBMS / SQL",
+    counter: "03 / 03", caption: "Fundamentals tree"
   }
 };
 const disciplineCopy = document.getElementById("disciplineCopy");
@@ -111,6 +114,9 @@ const disciplineTitle = document.getElementById("disciplineTitle");
 const disciplineText = document.getElementById("disciplineText");
 const disciplineStack = document.getElementById("disciplineStack");
 const selectorButtons = document.querySelectorAll("[data-discipline]");
+const systemDiagram = document.getElementById("systemDiagram");
+const diagramCounter = document.getElementById("diagramCounter");
+const diagramCaption = document.getElementById("diagramCaption");
 let disciplineTimer = null;
 
 selectorButtons.forEach((button) => {
@@ -122,6 +128,9 @@ selectorButtons.forEach((button) => {
       disciplineTitle.textContent = next.title;
       disciplineText.textContent = next.text;
       disciplineStack.textContent = next.stack;
+      systemDiagram.dataset.pattern = button.dataset.discipline;
+      diagramCounter.textContent = next.counter;
+      diagramCaption.textContent = next.caption;
       disciplineCopy.classList.remove("is-switching");
     };
     if (root.dataset.motion === "off") { apply(); return; }
@@ -133,10 +142,11 @@ selectorButtons.forEach((button) => {
 
 /* Accordion: one panel open at a time, height animated in JS so it can
    reverse smoothly, disabled instantly when motion is off. */
-document.querySelectorAll(".accordion-item").forEach((item) => {
+const howSteps = document.querySelectorAll("#howSteps li");
+document.querySelectorAll(".accordion-item").forEach((item, itemIndex) => {
   const button = item.querySelector("button");
   const panel = item.querySelector(".accordion-panel");
-  const icon = button.querySelector("span");
+  const icon = button.querySelector(".acc-icon");
 
   button.addEventListener("click", () => {
     const willOpen = !item.classList.contains("is-open");
@@ -147,13 +157,14 @@ document.querySelectorAll(".accordion-item").forEach((item) => {
       const openPanel = openItem.querySelector(".accordion-panel");
       openItem.classList.remove("is-open");
       openButton.setAttribute("aria-expanded", "false");
-      openButton.querySelector("span").textContent = "+";
+      openButton.querySelector(".acc-icon").textContent = "+";
       closePanel(openPanel);
     });
 
     item.classList.toggle("is-open", willOpen);
     button.setAttribute("aria-expanded", String(willOpen));
     icon.textContent = willOpen ? "-" : "+";
+    if (willOpen) howSteps.forEach((step, stepIndex) => step.classList.toggle("is-active", stepIndex === itemIndex));
     if (willOpen) openPanel(panel); else closePanel(panel);
   });
 });
