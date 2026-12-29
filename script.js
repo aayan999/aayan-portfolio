@@ -235,3 +235,11 @@ if (emblem && hero && heroContent && finePointer.matches) {
 }
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
+
+/* Pause the rotating emblem when the hero is off-screen. */
+if (hero) {
+  const heroObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) hero.classList.toggle("is-visible", entry.isIntersecting);
+  }, { threshold: 0.02 });
+  heroObserver.observe(hero);
+}
