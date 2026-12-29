@@ -613,3 +613,10 @@ h2 { font-size: clamp(2.4rem, 5.2vw, 4.7rem); }
 .hero-corner, .hero-side, .scroll-cue { position: absolute; }
 .hero-in, .hero-side-left.hero-in, .scroll-cue.hero-in { animation-name: riseBlur; animation-duration: .62s; animation-delay: calc(var(--d, 0s) * .35); }
 html[data-motion="off"] .emblem { animation: none; opacity: .96; }
+
+/* Rotate the diagram inside the SVG around its true centre. */
+.emblem { animation: none; rotate: none; }
+.emblem-rotor { transform-origin: 450px 450px; animation: emblemRotate 34s linear infinite; }
+@keyframes emblemRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hero:not(.is-visible) .emblem-rotor { animation-play-state: paused; }
+html[data-motion="off"] .emblem-rotor { animation: none; }
