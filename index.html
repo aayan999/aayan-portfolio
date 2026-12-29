@@ -73,24 +73,26 @@
         <circle cx="120" cy="610" r="4" fill="#c75a2b" stroke="none"></circle>
       </svg>
 
-      <p class="hero-corner hero-corner-left hero-in" style="--d:.05s">Engineer. Builder. Learner.</p>
-      <p class="hero-corner hero-corner-right hero-in" style="--d:.1s"><span class="dot"></span> Based in Pune, India</p>
-      <p class="hero-side hero-side-left hero-in" style="--d:.15s">01 / Presence</p>
-      <p class="hero-side hero-side-right hero-in" style="--d:.15s">Backend &nbsp;|&nbsp; AI Products &nbsp;|&nbsp; Core CS</p>
+      <p class="hero-corner hero-corner-left hero-in" style="--d:0s">Engineer. Builder. Learner.</p>
+      <p class="hero-corner hero-corner-right hero-in" style="--d:.03s"><span class="dot"></span> Based in Pune, India</p>
+      <p class="hero-side hero-side-left hero-in" style="--d:.05s">01 / Presence</p>
+      <p class="hero-side hero-side-right hero-in" style="--d:.05s">Backend &nbsp;|&nbsp; AI Products &nbsp;|&nbsp; Core CS</p>
 
       <div class="hero-content">
-        <p class="eyebrow hero-in" style="--d:.2s">Backend <span>/</span> AI Products <span>/</span> Core CS</p>
-        <h1 id="heroName" class="hero-name hero-in" style="--d:.32s">Aayan <em>Faras</em></h1>
-        <p class="hero-statement hero-in" style="--d:.52s">I build backend systems, AI products, and<br>software that holds up under <em>real use.</em></p>
-        <p class="hero-status hero-in" style="--d:.66s"><span class="dot"></span> Open to software engineering internships</p>
-        <div class="hero-actions hero-in" style="--d:.78s">
+        <p class="eyebrow hero-in" style="--d:.06s">Backend <span>/</span> AI Products <span>/</span> Core CS</p>
+        <h1 id="heroName" class="hero-name hero-in" style="--d:.14s">Aayan <em>Faras</em></h1>
+        <p class="hero-statement hero-in" style="--d:.3s">I build backend systems, AI products, and<br>software that holds up under <em>real use.</em></p>
+        <p class="hero-status hero-in" style="--d:.42s"><span class="dot"></span> Open to software engineering internships</p>
+        <div class="hero-actions hero-in" style="--d:.52s">
           <a class="button button-light" href="#work">View work <span aria-hidden="true">&#8595;</span></a>
           <a class="button button-outline" href="Aayan-Faras-Resume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">&#8599;</span></a>
           <a class="text-link" href="https://github.com/aayan999" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
 
-      <a class="scroll-cue hero-in" style="--d:.95s" href="#person">Scroll to discover <span aria-hidden="true">&#8595;</span></a>
+      <p class="hero-corner hero-corner-bottom-left hero-in" style="--d:.6s">Portfolio / 2026</p>
+      <p class="hero-corner hero-corner-bottom-right hero-in" style="--d:.6s">Backend systems / AI products</p>
+      <a class="scroll-cue hero-in" style="--d:.68s" href="#person">Scroll to discover <span aria-hidden="true">&#8595;</span></a>
     </section>
 
     <!-- Proof -->
@@ -98,6 +100,7 @@
       <div class="proof-item"><strong>03</strong><span>Selected projects</span></div>
       <div class="proof-item"><strong>02</strong><span>Internships</span></div>
       <div class="proof-item"><strong>8.01</strong><span>CGPA, B.Tech IT 2028</span></div>
+      <div class="proof-item"><strong>2028</strong><span>Placement ready</span></div>
     </section>
 
     <!-- Person -->
@@ -107,9 +110,9 @@
         <div class="reveal">
           <h2 id="personHeading">Interfaces are the surface.<br><em>Systems</em> are the substance.</h2>
           <div class="selector" role="tablist" aria-label="Choose a discipline">
-            <button type="button" role="tab" aria-selected="true" data-discipline="backend">Backend</button>
-            <button type="button" role="tab" aria-selected="false" data-discipline="ai">AI Products</button>
-            <button type="button" role="tab" aria-selected="false" data-discipline="core">Core CS</button>
+            <button type="button" role="tab" aria-selected="true" data-discipline="backend"><span>01</span> Backend <i aria-hidden="true">&#8599;</i></button>
+            <button type="button" role="tab" aria-selected="false" data-discipline="ai"><span>02</span> AI Products <i aria-hidden="true">&#8599;</i></button>
+            <button type="button" role="tab" aria-selected="false" data-discipline="core"><span>03</span> Core CS <i aria-hidden="true">&#8599;</i></button>
           </div>
           <div class="discipline-copy" id="disciplineCopy" aria-live="polite">
             <h3 id="disciplineTitle">Designed before it is coded.</h3>
@@ -117,8 +120,9 @@
             <p class="discipline-stack" id="disciplineStack">Node.js / TypeScript / Express / PostgreSQL / MongoDB / Redis</p>
           </div>
         </div>
-        <div class="system-diagram reveal" aria-hidden="true">
+        <div class="system-diagram reveal" id="systemDiagram" data-pattern="backend" aria-hidden="true">
           <svg viewBox="0 0 640 460">
+            <g class="pattern pattern-backend">
             <g class="diagram-lines" fill="none">
               <path d="M70 360 L210 210 L340 280 L470 130 L580 230"></path>
               <path d="M110 110 L340 280 L540 390"></path>
@@ -137,7 +141,19 @@
               <text x="318" y="316">CACHE</text><text x="430" y="108">DATABASE</text>
               <text x="536" y="208">REVIEW</text><text x="492" y="422">REQUEST</text>
             </g>
+            </g>
+            <g class="pattern pattern-ai">
+              <g class="diagram-lines" fill="none"><circle cx="320" cy="230" r="62"></circle><circle cx="320" cy="230" r="118"></circle><circle cx="320" cy="230" r="174"></circle><path d="M90 360 Q220 120 320 230 T550 100"></path><path d="M110 90 Q260 330 420 210 T570 330"></path></g>
+              <g class="diagram-nodes"><circle cx="320" cy="230" r="8" class="node-active"></circle><circle cx="202" cy="230" r="5"></circle><circle cx="438" cy="230" r="5"></circle><circle cx="320" cy="56" r="5"></circle><circle cx="320" cy="404" r="5"></circle></g>
+              <g class="diagram-labels"><text x="282" y="262">RETRIEVE</text><text x="160" y="202">EMBED</text><text x="404" y="202">REVIEW</text><text x="286" y="38">GUARDRAIL</text></g>
+            </g>
+            <g class="pattern pattern-core">
+              <g class="diagram-lines" fill="none"><path d="M320 70 L170 190 M320 70 L470 190 M170 190 L90 330 M170 190 L250 330 M470 190 L390 330 M470 190 L550 330 M90 330 H550"></path><circle cx="320" cy="230" r="190"></circle></g>
+              <g class="diagram-nodes"><circle cx="320" cy="70" r="7" class="node-active"></circle><circle cx="170" cy="190" r="6"></circle><circle cx="470" cy="190" r="6"></circle><circle cx="90" cy="330" r="5"></circle><circle cx="250" cy="330" r="5"></circle><circle cx="390" cy="330" r="5"></circle><circle cx="550" cy="330" r="5"></circle></g>
+              <g class="diagram-labels"><text x="292" y="48">DSA</text><text x="138" y="164">OS</text><text x="430" y="164">NETWORKS</text><text x="62" y="364">SQL</text><text x="218" y="364">DBMS</text><text x="360" y="364">SYSTEMS</text></g>
+            </g>
           </svg>
+          <p class="diagram-caption"><span id="diagramCounter">01 / 03</span><span id="diagramCaption">Backend systems map</span></p>
         </div>
       </div>
     </section>
@@ -145,7 +161,7 @@
     <!-- Work -->
     <section class="section work" id="work" aria-labelledby="workHeading">
       <div class="section-label reveal"><span>02</span> / Selected work</div>
-      <h2 id="workHeading" class="reveal">Ideas are a start. This is the <em>work.</em></h2>
+      <h2 id="workHeading" class="reveal">Built to be <em>used,</em><br>not just shown.</h2>
 
       <article class="project reveal">
         <a class="project-visual code-visual" href="https://interview-prep-alpha-neon.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open BugsaurCode live demo">
@@ -171,7 +187,6 @@
           <ul class="project-points">
             <li>277-problem practice workspace</li>
             <li>Rate limits, daily budgets and leak guards around AI calls</li>
-            <li>Cache-first review flow with similar-problem retrieval</li>
           </ul>
           <p class="stack">Next.js / TypeScript / PostgreSQL / Redis / pgvector</p>
           <a class="text-link" href="https://interview-prep-alpha-neon.vercel.app/" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">&#8599;</span></a>
@@ -186,7 +201,6 @@
           <ul class="project-points">
             <li>Offers, requests, booking and session chat</li>
             <li>Credit ledger with reserved session cost</li>
-            <li>Two-way ratings and dispute handling</li>
           </ul>
           <p class="stack">Next.js / TypeScript / PostgreSQL / Pusher / Cloudinary</p>
           <div class="project-links">
@@ -195,6 +209,7 @@
           </div>
         </div>
         <a class="project-visual skill-visual" href="https://skillbarter-sand.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open SkillBarter live site">
+          <div class="window-bar window-bar-light"><span></span><span></span><span></span><em>skillbarter-sand.vercel.app</em><strong>Live product</strong></div>
           <div class="skill-head"><strong>SkillBarter</strong><span>Browse &nbsp; My offers &nbsp; Messages</span></div>
           <p class="skill-title">Exchange what you know.<br>Learn what you need.</p>
           <div class="skill-search">Search a skill, topic or tool...</div>
@@ -210,6 +225,7 @@
 
       <article class="project reveal">
         <a class="project-visual chart-visual" href="https://github.com/aayan999" target="_blank" rel="noreferrer" aria-label="Open Aayan Faras on GitHub">
+          <div class="window-bar"><span></span><span></span><span></span><em>placement-predictor</em><strong>Model workflow</strong></div>
           <div class="chart-head"><span>Placement prediction</span><span>Student data / Model output</span></div>
           <svg viewBox="0 0 640 360" role="img" aria-label="Illustrative scatter chart of placement prediction">
             <g class="chart-grid">
@@ -235,7 +251,6 @@
           <ul class="project-points">
             <li>50k-row dataset</li>
             <li>About 80% model accuracy</li>
-            <li>Classification, regression and cross-validation</li>
           </ul>
           <p class="stack">Python / Pandas / NumPy / scikit-learn</p>
           <a class="text-link" href="https://github.com/aayan999" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
@@ -250,28 +265,41 @@
         <div class="reveal">
           <h2 id="howHeading">From first requirement<br>to <em>reliable</em> system.</h2>
           <p class="how-intro">I care about what happens behind the UI: the contract, the data model, the cache, the failure path. That is where software earns trust.</p>
+          <ol class="how-steps" id="howSteps"><li class="is-active"><span>01</span> Contract</li><li><span>02</span> Data model</li><li><span>03</span> Failure path</li></ol>
           <p class="capabilities">C++ / JavaScript / TypeScript / Python / React / Next.js / Node.js / Express / PostgreSQL / MongoDB / MySQL / Redis / Git</p>
         </div>
         <div class="accordion reveal">
           <div class="accordion-item is-open">
-            <button type="button" aria-expanded="true">APIs <span aria-hidden="true">-</span></button>
+            <button type="button" aria-expanded="true"><span class="acc-number">01</span><span class="acc-title">APIs</span><span class="acc-icon" aria-hidden="true">-</span></button>
             <div class="accordion-panel"><p>Clear contracts, validation, authentication and error handling. The client should never have to guess what the server means.</p></div>
           </div>
           <div class="accordion-item">
-            <button type="button" aria-expanded="false">Data <span aria-hidden="true">+</span></button>
+            <button type="button" aria-expanded="false"><span class="acc-number">02</span><span class="acc-title">Data</span><span class="acc-icon" aria-hidden="true">+</span></button>
             <div class="accordion-panel" hidden><p>Schema first, then queries. PostgreSQL and MongoDB where each fits, with indexes and transactions treated as design decisions, not afterthoughts.</p></div>
           </div>
           <div class="accordion-item">
-            <button type="button" aria-expanded="false">Reliability <span aria-hidden="true">+</span></button>
+            <button type="button" aria-expanded="false"><span class="acc-number">03</span><span class="acc-title">Reliability</span><span class="acc-icon" aria-hidden="true">+</span></button>
             <div class="accordion-panel" hidden><p>Caching, rate limits, budgets and fallbacks around expensive or fragile paths, especially AI calls. Fast is good. Predictable is better.</p></div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Impact -->
+    <section class="section impact" aria-labelledby="impactHeading">
+      <div class="section-label reveal"><span>04</span> / Proof in numbers</div>
+      <h2 id="impactHeading" class="reveal">Small numbers.<br><em>Real</em> systems.</h2>
+      <div class="impact-grid reveal">
+        <div><strong>277</strong><span>Problems in the BugsaurCode workspace</span></div>
+        <div><strong>50k</strong><span>Rows in the placement dataset</span></div>
+        <div><strong>02</strong><span>Internships across product and research</span></div>
+        <div><strong>8.01</strong><span>CGPA through Semester V</span></div>
+      </div>
+    </section>
+
     <!-- Experience / Journey -->
     <section class="section experience" id="experience" aria-labelledby="experienceHeading">
-      <div class="section-label reveal"><span>04</span> / Experience and journey</div>
+      <div class="section-label reveal"><span>05</span> / Experience and journey</div>
       <div class="experience-layout" id="journey">
         <h2 id="experienceHeading" class="reveal">Proof, not <em>promises.</em></h2>
         <div class="timeline reveal">
@@ -296,7 +324,7 @@
 
     <!-- Contact -->
     <section class="section contact" id="contact" aria-labelledby="contactHeading">
-      <div class="section-label reveal"><span>05</span> / The next chapter</div>
+      <div class="section-label reveal"><span>06</span> / The next chapter</div>
       <div class="contact-inner reveal">
         <h2 id="contactHeading">Let&rsquo;s build something <em>useful.</em></h2>
         <a class="contact-email" href="mailto:aayanfaras@gmail.com">aayanfaras@gmail.com</a>
