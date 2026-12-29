@@ -606,3 +606,10 @@ body { background: radial-gradient(1200px 700px at 50% -10%, #100e0b 0%, var(--b
 .emblem { transform-origin: center; transform-box: fill-box; animation-duration: 1s, 34s; }
 .hero:not(.is-visible) .emblem { animation-play-state: paused; }
 h2 { font-size: clamp(2.4rem, 5.2vw, 4.7rem); }
+
+/* Keep the rotating emblem visible at all times. */
+.emblem { z-index: 0; opacity: .96; filter: none; animation: emblemDrift 34s linear infinite; }
+.hero-content, .hero-corner, .hero-side, .scroll-cue { position: relative; z-index: 1; }
+.hero-corner, .hero-side, .scroll-cue { position: absolute; }
+.hero-in, .hero-side-left.hero-in, .scroll-cue.hero-in { animation-name: riseBlur; animation-duration: .62s; animation-delay: calc(var(--d, 0s) * .35); }
+html[data-motion="off"] .emblem { animation: none; opacity: .96; }
