@@ -102,10 +102,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .emblem {
   position: absolute; z-index: -1; width: min(92vmin, 880px); aspect-ratio: 1;
   left: 50%; top: 50%; transform: translate(-50%, -52%);
-  opacity: .8; pointer-events: none;
+  opacity: .96; pointer-events: none;
   animation: emblemIn 2.2s var(--ease) both, emblemDrift 46s linear infinite;
 }
-@keyframes emblemIn { from { opacity: 0; filter: blur(14px); } to { opacity: .8; filter: blur(0); } }
+@keyframes emblemIn { from { opacity: 0; filter: blur(14px); } to { opacity: .96; filter: blur(0); } }
 @keyframes emblemDrift { from { rotate: 0deg; } to { rotate: 360deg; } }
 .hero-content { text-align: center; max-width: 1240px; }
 .hero-corner, .hero-side {
