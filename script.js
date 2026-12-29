@@ -188,28 +188,22 @@ function closePanel(panel) {
   animation.onfinish = () => { panel.hidden = true; };
 }
 
-/* Interactive hero: smooth layered parallax, cursor glow and magnetic
+/* Interactive hero: smooth layered parallax, magnetic
    buttons. Transform and opacity only, pointer devices only, and fully
    disabled when motion is off. */
 const emblem = document.getElementById("emblem");
 const hero = document.querySelector(".hero");
 const heroContent = document.querySelector(".hero-content");
-const heroGlow = document.getElementById("heroGlow");
 const finePointer = window.matchMedia("(pointer: fine)");
-if (emblem && hero && heroContent && heroGlow && finePointer.matches) {
+if (emblem && hero && heroContent && finePointer.matches) {
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-  let glowX = window.innerWidth / 2, glowY = window.innerHeight / 2;
-  let glowCurrentX = glowX, glowCurrentY = glowY;
   let rafId = null;
   const animateHero = () => {
     currentX += (targetX - currentX) * 0.065;
     currentY += (targetY - currentY) * 0.065;
-    glowCurrentX += (glowX - glowCurrentX) * 0.11;
-    glowCurrentY += (glowY - glowCurrentY) * 0.11;
     emblem.style.translate = (currentX * 30) + "px " + (currentY * 22) + "px";
     heroContent.style.translate = (currentX * -8) + "px " + (currentY * -6) + "px";
-    heroGlow.style.transform = "translate(" + (glowCurrentX - 280) + "px, " + (glowCurrentY - 280) + "px)";
-    if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001 || Math.abs(glowX - glowCurrentX) > 0.5 || Math.abs(glowY - glowCurrentY) > 0.5) {
+    if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
       rafId = requestAnimationFrame(animateHero);
     } else {
       rafId = null;
@@ -218,11 +212,8 @@ if (emblem && hero && heroContent && heroGlow && finePointer.matches) {
   const startHeroAnimation = () => { if (!rafId) rafId = requestAnimationFrame(animateHero); };
   hero.addEventListener("pointermove", (event) => {
     if (root.dataset.motion === "off") return;
-    const rect = hero.getBoundingClientRect();
     targetX = (event.clientX / window.innerWidth - 0.5) * 2;
     targetY = (event.clientY / window.innerHeight - 0.5) * 2;
-    glowX = event.clientX - rect.left;
-    glowY = event.clientY - rect.top;
     hero.classList.add("is-interactive");
     startHeroAnimation();
   }, { passive: true });
