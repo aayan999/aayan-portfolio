@@ -1,12 +1,319 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aayan - MERN Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aayan Faras | Backend-focused Developer</title>
+  <meta name="description" content="Aayan Faras is a backend-focused full-stack developer in Pune building AI products with APIs, databases, caching and systems that hold up under real use.">
+  <meta name="theme-color" content="#0a0908">
+  <meta property="og:title" content="Aayan Faras | Backend-focused Developer">
+  <meta property="og:description" content="Backend systems, AI products and core computer science. Open to software engineering internships.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="nav-wrap" id="siteNav">
+    <nav class="nav" aria-label="Primary">
+      <a class="wordmark" href="#top" aria-label="Aayan Faras, home">Aayan <em>Faras</em></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#journey" data-nav="journey">Journey</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-contact" href="#contact">Contact</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#work">Work <span aria-hidden="true">&#8599;</span></a>
+      <a href="#experience">Experience <span aria-hidden="true">&#8599;</span></a>
+      <a href="#journey">Journey <span aria-hidden="true">&#8599;</span></a>
+      <a class="mobile-contact" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroName">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <svg class="emblem" id="emblem" viewBox="0 0 900 900" role="img" aria-label="Abstract dotted systems diagram">
+        <defs>
+          <radialGradient id="emblemFade" cx="50%" cy="50%" r="50%">
+            <stop offset="55%" stop-color="#f2ead9" stop-opacity=".55"></stop>
+            <stop offset="100%" stop-color="#f2ead9" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <g fill="none" stroke="url(#emblemFade)" stroke-width="1">
+          <circle cx="450" cy="450" r="150" stroke-dasharray="1 7"></circle>
+          <circle cx="450" cy="450" r="235" stroke-dasharray="1 8"></circle>
+          <circle cx="450" cy="450" r="320" stroke-dasharray="1 9"></circle>
+          <circle cx="450" cy="450" r="405" stroke-dasharray="1 10"></circle>
+          <path d="M120 610 L300 390 L450 450 L620 280 L790 430" stroke-opacity=".35"></path>
+          <path d="M180 250 L450 450 L720 650" stroke-opacity=".22"></path>
+          <path d="M450 45 L450 855 M45 450 L855 450" stroke-opacity=".12"></path>
+        </g>
+        <g fill="#0a0908" stroke="#a79d8d" stroke-width="1">
+          <circle cx="120" cy="610" r="5"></circle>
+          <circle cx="300" cy="390" r="5"></circle>
+          <circle cx="620" cy="280" r="5"></circle>
+          <circle cx="790" cy="430" r="5"></circle>
+          <circle cx="180" cy="250" r="4"></circle>
+          <circle cx="720" cy="650" r="4"></circle>
+        </g>
+        <circle cx="450" cy="450" r="6" fill="#c75a2b"></circle>
+        <circle cx="620" cy="280" r="4" fill="#c75a2b" stroke="none"></circle>
+        <circle cx="120" cy="610" r="4" fill="#c75a2b" stroke="none"></circle>
+      </svg>
+
+      <p class="hero-corner hero-corner-left hero-in" style="--d:.05s">Engineer. Builder. Learner.</p>
+      <p class="hero-corner hero-corner-right hero-in" style="--d:.1s"><span class="dot"></span> Based in Pune, India</p>
+      <p class="hero-side hero-side-left hero-in" style="--d:.15s">01 / Presence</p>
+      <p class="hero-side hero-side-right hero-in" style="--d:.15s">Backend &nbsp;|&nbsp; AI Products &nbsp;|&nbsp; Core CS</p>
+
+      <div class="hero-content">
+        <p class="eyebrow hero-in" style="--d:.2s">Backend <span>/</span> AI Products <span>/</span> Core CS</p>
+        <h1 id="heroName" class="hero-name hero-in" style="--d:.32s">Aayan <em>Faras</em></h1>
+        <p class="hero-statement hero-in" style="--d:.52s">I build backend systems, AI products, and<br>software that holds up under <em>real use.</em></p>
+        <p class="hero-status hero-in" style="--d:.66s"><span class="dot"></span> Open to software engineering internships</p>
+        <div class="hero-actions hero-in" style="--d:.78s">
+          <a class="button button-light" href="#work">View work <span aria-hidden="true">&#8595;</span></a>
+          <a class="button button-outline" href="Aayan-Faras-Resume.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">&#8599;</span></a>
+          <a class="text-link" href="https://github.com/aayan999" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <a class="scroll-cue hero-in" style="--d:.95s" href="#person">Scroll to discover <span aria-hidden="true">&#8595;</span></a>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof reveal" aria-label="Portfolio proof">
+      <div class="proof-item"><strong>03</strong><span>Selected projects</span></div>
+      <div class="proof-item"><strong>02</strong><span>Internships</span></div>
+      <div class="proof-item"><strong>8.01</strong><span>CGPA, B.Tech IT 2028</span></div>
+    </section>
+
+    <!-- Person -->
+    <section class="section person" id="person" aria-labelledby="personHeading">
+      <div class="section-label reveal"><span>01</span> / The person behind the work</div>
+      <div class="person-layout">
+        <div class="reveal">
+          <h2 id="personHeading">Interfaces are the surface.<br><em>Systems</em> are the substance.</h2>
+          <div class="selector" role="tablist" aria-label="Choose a discipline">
+            <button type="button" role="tab" aria-selected="true" data-discipline="backend">Backend</button>
+            <button type="button" role="tab" aria-selected="false" data-discipline="ai">AI Products</button>
+            <button type="button" role="tab" aria-selected="false" data-discipline="core">Core CS</button>
+          </div>
+          <div class="discipline-copy" id="disciplineCopy" aria-live="polite">
+            <h3 id="disciplineTitle">Designed before it is coded.</h3>
+            <p id="disciplineText">APIs, databases and caching come first. I model the data, define the contract, then build the interface on top of a system that can explain itself.</p>
+            <p class="discipline-stack" id="disciplineStack">Node.js / TypeScript / Express / PostgreSQL / MongoDB / Redis</p>
+          </div>
+        </div>
+        <div class="system-diagram reveal" aria-hidden="true">
+          <svg viewBox="0 0 640 460">
+            <g class="diagram-lines" fill="none">
+              <path d="M70 360 L210 210 L340 280 L470 130 L580 230"></path>
+              <path d="M110 110 L340 280 L540 390"></path>
+              <path d="M210 210 L470 130 M210 210 L540 390"></path>
+              <circle cx="340" cy="280" r="150"></circle>
+              <circle cx="340" cy="280" r="215"></circle>
+            </g>
+            <g class="diagram-nodes">
+              <circle cx="70" cy="360" r="5"></circle><circle cx="210" cy="210" r="6"></circle>
+              <circle cx="340" cy="280" r="7" class="node-active"></circle><circle cx="470" cy="130" r="6"></circle>
+              <circle cx="580" cy="230" r="5"></circle><circle cx="110" cy="110" r="4"></circle>
+              <circle cx="540" cy="390" r="5"></circle>
+            </g>
+            <g class="diagram-labels">
+              <text x="52" y="392">CLIENT</text><text x="178" y="188">API</text>
+              <text x="318" y="316">CACHE</text><text x="430" y="108">DATABASE</text>
+              <text x="536" y="208">REVIEW</text><text x="492" y="422">REQUEST</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section work" id="work" aria-labelledby="workHeading">
+      <div class="section-label reveal"><span>02</span> / Selected work</div>
+      <h2 id="workHeading" class="reveal">Ideas are a start. This is the <em>work.</em></h2>
+
+      <article class="project reveal">
+        <a class="project-visual code-visual" href="https://interview-prep-alpha-neon.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open BugsaurCode live demo">
+          <div class="window-bar"><span></span><span></span><span></span><em>review.ts</em><strong>BugsaurCode / Review API</strong></div>
+          <pre aria-hidden="true"><code><span class="code-muted">01</span>  <span class="code-key">import</span> { cache } <span class="code-key">from</span> <span class="code-string">'@/lib/redis'</span>
+<span class="code-muted">02</span>  <span class="code-key">import</span> { searchSimilar } <span class="code-key">from</span> <span class="code-string">'@/lib/vector'</span>
+<span class="code-muted">03</span>
+<span class="code-muted">04</span>  <span class="code-key">export async function</span> POST(req: Request) {
+<span class="code-muted">05</span>    <span class="code-key">const</span> { code, questionId } = <span class="code-key">await</span> req.json()
+<span class="code-muted">06</span>    <span class="code-key">const</span> cached = <span class="code-key">await</span> cache.get(questionId)
+<span class="code-muted">07</span>    <span class="code-key">if</span> (cached) <span class="code-key">return</span> Response.json(cached)
+<span class="code-muted">08</span>    <span class="code-key">const</span> context = <span class="code-key">await</span> searchSimilar(code)
+<span class="code-muted">09</span>    <span class="code-key">const</span> review = <span class="code-key">await</span> generateReview(code, context)
+<span class="code-muted">10</span>    <span class="code-key">return</span> Response.json(review)
+<span class="code-muted">11</span>  }</code></pre>
+          <div class="flow" aria-hidden="true"><span>Request</span><i></i><span>Redis</span><i></i><span>pgvector</span><i></i><span>Review</span></div>
+          <span class="hover-badge" aria-hidden="true">&#8599;</span>
+        </a>
+        <div class="project-copy">
+          <p class="project-number">01.1</p>
+          <h3>BugsaurCode</h3>
+          <p>AI interview practice with a sandboxed code runner, Redis caching, pgvector search, a hint ladder and structured code review.</p>
+          <ul class="project-points">
+            <li>277-problem practice workspace</li>
+            <li>Rate limits, daily budgets and leak guards around AI calls</li>
+            <li>Cache-first review flow with similar-problem retrieval</li>
+          </ul>
+          <p class="stack">Next.js / TypeScript / PostgreSQL / Redis / pgvector</p>
+          <a class="text-link" href="https://interview-prep-alpha-neon.vercel.app/" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </article>
+
+      <article class="project project-reverse reveal">
+        <div class="project-copy">
+          <p class="project-number">01.2</p>
+          <h3>SkillBarter</h3>
+          <p>A time-credit skill exchange for campus students. Teach an hour, earn a credit, spend it learning something else. No money changes hands.</p>
+          <ul class="project-points">
+            <li>Offers, requests, booking and session chat</li>
+            <li>Credit ledger with reserved session cost</li>
+            <li>Two-way ratings and dispute handling</li>
+          </ul>
+          <p class="stack">Next.js / TypeScript / PostgreSQL / Pusher / Cloudinary</p>
+          <div class="project-links">
+            <a class="text-link" href="https://skillbarter-sand.vercel.app/" target="_blank" rel="noreferrer">Live <span aria-hidden="true">&#8599;</span></a>
+            <a class="text-link" href="https://github.com/aayan999/skillbarter" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+        <a class="project-visual skill-visual" href="https://skillbarter-sand.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open SkillBarter live site">
+          <div class="skill-head"><strong>SkillBarter</strong><span>Browse &nbsp; My offers &nbsp; Messages</span></div>
+          <p class="skill-title">Exchange what you know.<br>Learn what you need.</p>
+          <div class="skill-search">Search a skill, topic or tool...</div>
+          <div class="skill-cards" aria-hidden="true">
+            <div><span class="skill-tag">Beginner</span><strong>UI Design</strong><small>Figma, layouts, critique</small><em>1 credit</em></div>
+            <div><span class="skill-tag">Intermediate</span><strong>Python</strong><small>Basics, problem solving</small><em>1 credit</em></div>
+            <div><span class="skill-tag">All levels</span><strong>Public Speaking</strong><small>Practice, feedback</small><em>1 credit</em></div>
+          </div>
+          <span class="skill-button">Offer a skill</span>
+          <span class="hover-badge" aria-hidden="true">&#8599;</span>
+        </a>
+      </article>
+
+      <article class="project reveal">
+        <a class="project-visual chart-visual" href="https://github.com/aayan999" target="_blank" rel="noreferrer" aria-label="Open Aayan Faras on GitHub">
+          <div class="chart-head"><span>Placement prediction</span><span>Student data / Model output</span></div>
+          <svg viewBox="0 0 640 360" role="img" aria-label="Illustrative scatter chart of placement prediction">
+            <g class="chart-grid">
+              <path d="M70 40 V310 H600"></path><path d="M70 110 H600 M70 180 H600 M70 250 H600"></path>
+              <path d="M175 40 V310 M285 40 V310 M395 40 V310 M505 40 V310"></path>
+            </g>
+            <path class="chart-line" d="M85 285 L560 75"></path>
+            <g class="chart-points">
+              <circle cx="120" cy="270" r="5"></circle><circle cx="165" cy="245" r="5"></circle><circle cx="205" cy="255" r="5"></circle>
+              <circle cx="250" cy="215" r="5"></circle><circle cx="300" cy="225" r="5"></circle><circle cx="345" cy="180" r="5"></circle>
+              <circle cx="390" cy="190" r="5"></circle><circle cx="435" cy="145" r="5"></circle><circle cx="480" cy="150" r="5"></circle>
+              <circle cx="525" cy="105" r="5"></circle><circle cx="560" cy="88" r="5"></circle>
+            </g>
+            <g class="chart-labels"><text x="70" y="338">CGPA</text><text x="70" y="28">DSA score</text></g>
+          </svg>
+          <p class="chart-note">Illustrative model view</p>
+          <span class="hover-badge" aria-hidden="true">&#8599;</span>
+        </a>
+        <div class="project-copy">
+          <p class="project-number">01.3</p>
+          <h3>Placement Predictor</h3>
+          <p>Placement outcome prediction from student data, built as a machine learning workflow from cleaning and features to model evaluation.</p>
+          <ul class="project-points">
+            <li>50k-row dataset</li>
+            <li>About 80% model accuracy</li>
+            <li>Classification, regression and cross-validation</li>
+          </ul>
+          <p class="stack">Python / Pandas / NumPy / scikit-learn</p>
+          <a class="text-link" href="https://github.com/aayan999" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- How -->
+    <section class="section how" aria-labelledby="howHeading">
+      <div class="section-label reveal"><span>03</span> / How I think and work</div>
+      <div class="how-layout">
+        <div class="reveal">
+          <h2 id="howHeading">From first requirement<br>to <em>reliable</em> system.</h2>
+          <p class="how-intro">I care about what happens behind the UI: the contract, the data model, the cache, the failure path. That is where software earns trust.</p>
+          <p class="capabilities">C++ / JavaScript / TypeScript / Python / React / Next.js / Node.js / Express / PostgreSQL / MongoDB / MySQL / Redis / Git</p>
+        </div>
+        <div class="accordion reveal">
+          <div class="accordion-item is-open">
+            <button type="button" aria-expanded="true">APIs <span aria-hidden="true">-</span></button>
+            <div class="accordion-panel"><p>Clear contracts, validation, authentication and error handling. The client should never have to guess what the server means.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" aria-expanded="false">Data <span aria-hidden="true">+</span></button>
+            <div class="accordion-panel" hidden><p>Schema first, then queries. PostgreSQL and MongoDB where each fits, with indexes and transactions treated as design decisions, not afterthoughts.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" aria-expanded="false">Reliability <span aria-hidden="true">+</span></button>
+            <div class="accordion-panel" hidden><p>Caching, rate limits, budgets and fallbacks around expensive or fragile paths, especially AI calls. Fast is good. Predictable is better.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience / Journey -->
+    <section class="section experience" id="experience" aria-labelledby="experienceHeading">
+      <div class="section-label reveal"><span>04</span> / Experience and journey</div>
+      <div class="experience-layout" id="journey">
+        <h2 id="experienceHeading" class="reveal">Proof, not <em>promises.</em></h2>
+        <div class="timeline reveal">
+          <article>
+            <time>2026</time><span class="timeline-dot"></span>
+            <div><h3>Innovation Soft Solutions</h3><p>Software Development Intern</p><small>Jan to Apr 2026 / MERN, JWT auth, RBAC</small></div>
+            <span class="timeline-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+          <article>
+            <time>2026</time><span class="timeline-dot"></span>
+            <div><h3>CISSL, Sri Lanka Technology Campus</h3><p>Research Intern</p><small>Dec 2026 to Feb 2027 / Video-based pedestrian assessment for Walk Score computation</small></div>
+            <span class="timeline-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+          <article>
+            <time>2028</time><span class="timeline-dot"></span>
+            <div><h3>B.Tech IT, AISSMS IOIT Pune</h3><p>Ready for placement</p><small>CGPA 8.01 / DSA, core CS, system design and interview preparation</small></div>
+            <span class="timeline-arrow" aria-hidden="true">&#8599;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contactHeading">
+      <div class="section-label reveal"><span>05</span> / The next chapter</div>
+      <div class="contact-inner reveal">
+        <h2 id="contactHeading">Let&rsquo;s build something <em>useful.</em></h2>
+        <a class="contact-email" href="mailto:aayanfaras@gmail.com">aayanfaras@gmail.com</a>
+        <p><span class="dot"></span> Open to software engineering internships</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Footer">
+      <a href="https://github.com/aayan999" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/aayan-faras-704699335" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="Aayan-Faras-Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+    </nav>
+    <p>Pune, India / <span id="year">2026</span></p>
+    <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+  </footer>
+
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true"><span class="dot"></span> Motion on</button>
+</body>
 </html>
