@@ -13,7 +13,7 @@ const motionToggle = document.getElementById("motionToggle");
 function setMotion(on) {
   root.dataset.motion = on ? "on" : "off";
   motionToggle.setAttribute("aria-pressed", String(on));
-  motionToggle.innerHTML = '<span class="dot"></span> Motion ' + (on ? "on" : "off");
+  motionToggle.innerHTML = '<span class="motion-icon" aria-hidden="true">' + (on ? "&#10073;&#10073;" : "&#9654;") + '</span> Motion ' + (on ? "on" : "off");
   try { localStorage.setItem("portfolio-motion", on ? "on" : "off"); } catch (error) { /* private mode */ }
 }
 let savedMotion = null;
@@ -72,7 +72,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   }
-}, { threshold: 0.06, rootMargin: "0px 0px 8% 0px" });
+}, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
 /* Active navigation dot. */
@@ -136,7 +136,7 @@ selectorButtons.forEach((button) => {
     if (root.dataset.motion === "off") { apply(); return; }
     disciplineCopy.classList.add("is-switching");
     window.clearTimeout(disciplineTimer);
-    disciplineTimer = window.setTimeout(apply, 320);
+    disciplineTimer = window.setTimeout(apply, 220);
   });
 });
 
